@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import type { Role } from '../api/auth';
 import { useSession } from '../hooks/useSession';
+import { Footer } from './Footer';
 
 // Páginas de cada papel. O início do prestador é a agenda do dia.
 const LINKS: Record<Role, { to: string; label: string }[]> = {
@@ -16,7 +17,7 @@ export function Layout() {
   const { user, signOut } = useSession();
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900">
+    <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
           <Link
@@ -56,9 +57,10 @@ export function Layout() {
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <Outlet />
       </main>
+      <Footer />
     </div>
   );
 }

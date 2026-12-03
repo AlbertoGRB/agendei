@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { type UserEvent } from '@testing-library/user-event';
 import { setAccessToken } from './api/client';
 import { fakeApi, reply } from './test/fake-api';
@@ -96,6 +96,28 @@ describe('sessão', () => {
       await screen.findByRole('heading', { name: 'Entrar' }),
     ).toBeInTheDocument();
     expect(server.calls()).toContain('POST /api/auth/logout token-da-ana');
+  });
+});
+
+describe('rodapé', () => {
+  it('mostra o autor e os links, abertos em outra aba', async () => {
+    fakeApi(noSession);
+    renderApp('/entrar');
+
+    const footer = await screen.findByRole('contentinfo');
+    expect(footer).toHaveTextContent(
+      'Feito por Alberto Gabriel · Código no GitHub · IA Explicada no Instagram',
+    );
+    expect(
+      within(footer).getByRole('link', { name: 'Alberto Gabriel' }),
+    ).toHaveAttribute('href', 'https://github.com/AlbertoGRB');
+    expect(
+      within(footer).getByRole('link', { name: 'Código no GitHub' }),
+    ).toHaveAttribute('href', 'https://github.com/AlbertoGRB/agendei');
+    for (const link of within(footer).getAllByRole('link')) {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
   });
 });
 
